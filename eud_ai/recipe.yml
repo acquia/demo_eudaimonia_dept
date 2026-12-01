@@ -1,14 +1,15 @@
 name: 'Eudaimonia AI'
 type: Recipe
-description: 'AI core for the Department of Eudaimonia site template. Installs both the Anthropic and OpenAI providers: chat defaults to Anthropic through the Acquia AI gateway, and OpenAI remains available for the operations Anthropic does not cover (embeddings, moderation, speech and image). Configure a key for whichever provider you use after install.'
+description: 'AI core for the Department of Eudaimonia site template. Installs both the Anthropic and OpenAI providers: chat defaults to Anthropic through the Acquia AI gateway, while embeddings, moderation, speech and image generation are left with no default so nothing resolves to a provider the site has no key for. OpenAI stays installed so a site can enable those operations itself. Configure a key for whichever provider you use after install.'
 recipes:
   - eud_common
   - eud_media
 install:
   - ai
-  # Both providers are installed so a site can switch between them; the
-  # defaults below pick Anthropic for chat and leave OpenAI serving the
-  # operations it alone supports.
+  # Both providers are installed so a site can switch between them. The
+  # defaults in config/ai.settings.yml pick Anthropic for chat; nothing points
+  # at OpenAI out of the box, but it stays installed so the operations
+  # Anthropic cannot serve can be enabled per site without a code change.
   - ai_provider_anthropic
   - ai_provider_openai
 config:
