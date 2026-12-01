@@ -1,9 +1,19 @@
 prompt_logging: false
 prompt_logging_tags: ''
 default_providers:
-  # Chat runs on Anthropic via the Acquia AI gateway. Embeddings, moderation,
-  # speech and image generation stay on OpenAI, which is still installed -
-  # Anthropic has no equivalent for them.
+  # Chat runs on Anthropic via the Acquia AI gateway.
+  #
+  # Embeddings, moderation, speech and image generation have NO DEFAULT: the
+  # operation key is simply absent, which is how the AI settings form stores
+  # "No default" (AiSettingsForm::submitForm() skips an operation whose
+  # provider is empty rather than writing an empty value). Anthropic cannot
+  # serve them - ai_provider_anthropic declares only the 'chat' operation
+  # type - and they are deliberately not pointed at OpenAI here, so no
+  # operation resolves to a provider the site has no key for.
+  #
+  # ai_provider_openai stays installed (see recipe.yml) so a site can enable
+  # those operations itself without a code change; nothing points at it out
+  # of the box.
   chat:
     provider_id: anthropic
     model_id: claude-sonnet-4-5
@@ -19,19 +29,4 @@ default_providers:
   chat_with_tools:
     provider_id: anthropic
     model_id: claude-sonnet-4-5
-  embeddings:
-    provider_id: openai
-    model_id: text-embedding-3-small
-  moderation:
-    provider_id: openai
-    model_id: omni-moderation-latest
-  speech_to_text:
-    provider_id: openai
-    model_id: whisper-1
-  text_to_image:
-    provider_id: openai
-    model_id: dall-e-3
-  text_to_speech:
-    provider_id: openai
-    model_id: tts-1-hd
 default_vdb_provider: ''

@@ -1,0 +1,16 @@
+name: 'Eudaimonia Agent Access'
+type: Recipe
+description: 'OAuth-protected MCP endpoint so external AI agents can connect to Drupal through an existing user account. Applies the upstream agent_access recipe (Simple OAuth PKCE + Tool API + MCP Server). After applying, generate OAuth keys at /admin/config/people/simple_oauth and grant the access mcp server and grant simple_oauth codes permissions to whichever roles should be able to connect.'
+recipes:
+  - agent_access
+config:
+  strict: false
+  actions:
+    # simple_oauth_server_metadata stores the registration_endpoint at module
+    # install time. When the recipe runner executes without --url the stored
+    # value becomes http://localhost/oauth/register and is served verbatim.
+    # Clearing it here makes the module derive the endpoint from each live
+    # request instead.
+    simple_oauth_server_metadata.settings:
+      simple_config_update:
+        registration_endpoint: ''

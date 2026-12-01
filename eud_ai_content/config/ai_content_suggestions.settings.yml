@@ -1,8 +1,41 @@
-field_widget_prompt: "You will be asked to help with content suggestions based on the input in markdown format. Answer with\r\nsuggestions only, do not repeat the task description, do not use any other text except for the suggestions.\r\nDo not include any explanations, only provide a RFC8259 compliant JSON response following this format without deviation:\r\n```\r\n[\r\n  {\"suggestion\": \"First suggested text\"},\r\n  {\"suggestion\": \"Second suggested text\"},\r\n]\r\n```\r\nIf you are enable to generate a response, respond with \"Insufficient information provided, please add more data before generating suggestions.\"\r\n"
+field_widget_prompt: |
+  You will be asked to help with content suggestions based on the input in markdown format. Answer with
+  suggestions only, do not repeat the task description, do not use any other text except for the suggestions.
+  Do not include any explanations, only provide a RFC8259 compliant JSON response following this format without deviation:
+  ```
+  [
+    {"suggestion": "First suggested text"},
+    {"suggestion": "Second suggested text"},
+  ]
+  ```
+  If you are unable to generate a response, respond with "Insufficient information provided, please add more data before generating suggestions."
 plugins:
-  moderate: openai__omni-moderation-latest
-  readability: anthropic__claude-sonnet-4-5
-  summarise: anthropic__claude-sonnet-4-5
-  taxonomy_suggest: anthropic__claude-sonnet-4-5
-  title_suggest: anthropic__claude-sonnet-4-5
-  tone: anthropic__claude-sonnet-4-5
+  # Each plugin is a {enabled, model} mapping, not the bare model string this
+  # file used to carry: ai_content_suggestions moved to that shape, and
+  # AiContentSuggestionsPluginBase::isEnabled() reads $config['enabled'].
+  # Against a plain string that lookup always returns FALSE, so every plugin
+  # here was silently disabled.
+  #
+  # Moderation has no provider: Anthropic offers no moderation endpoint and
+  # ai.settings no longer names a default for the 'moderation' operation. An
+  # empty model is this module's "-- Default from AI provider --" option, which
+  # now resolves to nothing, so the plugin is left disabled rather than
+  # pointed at a provider the site has no key for.
+  moderate:
+    enabled: false
+    model: ''
+  readability:
+    enabled: true
+    model: anthropic__claude-sonnet-4-5
+  summarise:
+    enabled: true
+    model: anthropic__claude-sonnet-4-5
+  taxonomy_suggest:
+    enabled: true
+    model: anthropic__claude-sonnet-4-5
+  title_suggest:
+    enabled: true
+    model: anthropic__claude-sonnet-4-5
+  tone:
+    enabled: true
+    model: anthropic__claude-sonnet-4-5
