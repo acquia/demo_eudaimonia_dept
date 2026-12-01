@@ -2,7 +2,12 @@ name: 'Eudaimonia Agent Access'
 type: Recipe
 description: 'OAuth-protected MCP endpoint so external AI agents can connect to Drupal through an existing user account. Applies the upstream agent_access recipe (Simple OAuth PKCE + Tool API + MCP Server). After applying, generate OAuth keys at /admin/config/people/simple_oauth and grant the access mcp server and grant simple_oauth codes permissions to whichever roles should be able to connect.'
 recipes:
-  - agent_access
+  # Drupal-root relative path, not a bare name. RecipeConfigurator::getIncludedRecipe()
+  # resolves a bare name against the including recipe's own parent directory -
+  # here recipes/department_of_eudaimonia/ - where agent_access does not live.
+  # A name containing "/" is resolved from the Drupal root instead, which is
+  # what reaches the contrib recipe at <project>/recipes/agent_access.
+  - ../recipes/agent_access
 config:
   strict: false
   actions:
