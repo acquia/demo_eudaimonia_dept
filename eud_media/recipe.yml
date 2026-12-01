@@ -5,6 +5,13 @@ install:
   - media
   - media_library
   - focal_point
+  # svg_image swaps the core image_image widget class for SvgImageWidget,
+  # which removes the FileIsImage upload validator and adds svg to the
+  # allowed extensions. Without it an image field rejects SVG whatever
+  # file_extensions says. It only alters image_image, so media_image uses
+  # that widget rather than focal_point's - see
+  # config/core.entity_form_display.media.image.default.yml.
+  - svg_image
   - field_group
   - file
   - tagify
