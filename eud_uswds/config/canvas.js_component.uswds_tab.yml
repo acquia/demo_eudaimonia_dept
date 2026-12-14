@@ -18,6 +18,7 @@ slots:
     title: 'Tab items (uswds_tab_item)'
 js:
   original: |
+    'use client';
     import { useEffect, useRef, useState } from 'react';
     import { cn } from 'drupal-canvas';
 
@@ -90,6 +91,7 @@ js:
 
     export default UswdsTab;
   compiled: |
+    'use client';
     import { jsxs, jsx } from "react/jsx-runtime";
     import { useRef, useState, useEffect } from "react";
     import { cn } from "drupal-canvas";

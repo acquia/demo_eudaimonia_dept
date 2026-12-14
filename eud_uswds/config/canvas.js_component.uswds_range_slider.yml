@@ -44,6 +44,7 @@ props:
 slots: {  }
 js:
   original: |
+    'use client';
     import { useState } from 'react';
     import UswdsLabel from '@/components/uswds_label';
     import { cn } from 'drupal-canvas';
@@ -80,6 +81,7 @@ js:
 
     export default UswdsRangeSlider;
   compiled: |
+    'use client';
     import { jsxs, jsx } from "react/jsx-runtime";
     import { useState } from "react";
     import UswdsLabel from "@/components/uswds_label";

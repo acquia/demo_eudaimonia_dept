@@ -44,6 +44,7 @@ props:
 slots: {  }
 js:
   original: |
+    'use client';
     import { useState } from 'react';
     import UswdsDatePicker from '@/components/uswds_date_picker';
     import { cn } from 'drupal-canvas';
@@ -106,6 +107,7 @@ js:
 
     export default UswdsDateRangePicker;
   compiled: |
+    'use client';
     import { jsx, jsxs } from "react/jsx-runtime";
     import { useState } from "react";
     import UswdsDatePicker from "@/components/uswds_date_picker";

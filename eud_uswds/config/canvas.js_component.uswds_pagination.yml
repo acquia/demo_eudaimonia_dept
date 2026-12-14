@@ -21,6 +21,7 @@ props:
 slots: {  }
 js:
   original: |
+    'use client';
     import { cn } from 'drupal-canvas';
 
     const focusStyles =
@@ -157,6 +158,7 @@ js:
 
     export default UswdsPagination;
   compiled: |
+    'use client';
     import { jsxs, jsx } from "react/jsx-runtime";
     import { cn } from "drupal-canvas";
     const focusStyles = "focus-visible:outline-2 focus-visible:outline-(--uswds-focus-color) focus-visible:outline-offset-(--uswds-focus-offset)";

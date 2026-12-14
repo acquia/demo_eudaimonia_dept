@@ -27,6 +27,7 @@ props:
 slots: {  }
 js:
   original: |
+    'use client';
     import UswdsEventRow from '@/components/uswds_event_row';
     import UswdsPagination from '@/components/uswds_pagination';
     import { useJsonApiClient } from 'drupal-canvas/react';
@@ -257,6 +258,7 @@ js:
 
     export default UswdsEventList;
   compiled: |
+    'use client';
     import { jsx, jsxs } from "react/jsx-runtime";
     import UswdsEventRow from "@/components/uswds_event_row";
     import UswdsPagination from "@/components/uswds_pagination";

@@ -41,6 +41,7 @@ slots:
     title: 'Footer Actions'
 js:
   original: |
+    'use client';
     import { useEffect, useRef, useState } from 'react';
     import { cn } from 'drupal-canvas';
 
@@ -174,6 +175,7 @@ js:
 
     export default UswdsModal;
   compiled: |
+    'use client';
     import { jsxs, Fragment, jsx } from "react/jsx-runtime";
     import { useState, useRef, useEffect } from "react";
     import { cn } from "drupal-canvas";

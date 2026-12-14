@@ -40,6 +40,7 @@ slots:
     title: Content
 js:
   original: |
+    'use client';
     import { useState } from 'react';
     import { cn, FormattedText } from 'drupal-canvas';
 
@@ -114,6 +115,7 @@ js:
 
     export default UswdsAccordionItem;
   compiled: |
+    'use client';
     import { jsxs, jsx } from "react/jsx-runtime";
     import { useState } from "react";
     import { cn, FormattedText } from "drupal-canvas";

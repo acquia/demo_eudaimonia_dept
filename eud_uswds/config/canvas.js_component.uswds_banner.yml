@@ -43,6 +43,7 @@ slots:
     title: Details
 js:
   original: |
+    'use client';
     import { Children, cloneElement, isValidElement, useState } from 'react';
     import { cn, Image } from 'drupal-canvas';
 
@@ -162,6 +163,7 @@ js:
 
     export default UswdsBanner;
   compiled: |
+    'use client';
     import { jsx, jsxs } from "react/jsx-runtime";
     import { useState, Children, isValidElement, cloneElement } from "react";
     import { Image, cn } from "drupal-canvas";
