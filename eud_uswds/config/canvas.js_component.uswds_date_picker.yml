@@ -35,6 +35,7 @@ props:
 slots: {  }
 js:
   original: |
+    'use client';
     import { useEffect, useRef, useState } from 'react';
     import UswdsLabel from '@/components/uswds_label';
     import { cn } from 'drupal-canvas';
@@ -398,6 +399,7 @@ js:
 
     export default UswdsDatePicker;
   compiled: |
+    'use client';
     import { jsxs, jsx } from "react/jsx-runtime";
     import { useState, useRef, useEffect } from "react";
     import UswdsLabel from "@/components/uswds_label";

@@ -34,6 +34,7 @@ slots:
     title: 'Language switcher block'
 js:
   original: |-
+    'use client';
     import { useEffect, useRef, useState } from 'react';
     import { createPortal } from 'react-dom';
     import { cn } from 'drupal-canvas';
@@ -193,6 +194,7 @@ js:
 
     export default UswdsLanguageSwitcherBlock;
   compiled: |
+    'use client';
     import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
     import { useEffect, useRef, useState } from 'react';
     import { createPortal } from 'react-dom';

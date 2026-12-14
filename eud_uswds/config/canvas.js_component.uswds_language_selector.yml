@@ -30,6 +30,7 @@ slots:
     description: 'One or more uswds_language_selector_item components'
 js:
   original: |
+    'use client';
     import { useEffect, useRef, useState } from 'react';
     import { createPortal } from 'react-dom';
     import { cn } from 'drupal-canvas';
@@ -145,6 +146,7 @@ js:
 
     export default UswdsLanguageSelector;
   compiled: |
+    'use client';
     import { jsxs, jsx } from "react/jsx-runtime";
     import { useState, useRef, useEffect } from "react";
     import { createPortal } from "react-dom";

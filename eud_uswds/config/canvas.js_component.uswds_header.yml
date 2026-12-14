@@ -94,6 +94,7 @@ slots:
     title: Navigation
 js:
   original: |-
+    'use client';
     import { useState } from 'react';
     import UswdsSearch from '@/components/uswds_search';
     import { cn } from 'drupal-canvas';
@@ -215,6 +216,7 @@ js:
 
     export default UswdsHeader;
   compiled: |
+    'use client';
     import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
     import { useState } from 'react';
     import UswdsSearch from '@/components/uswds_search';

@@ -68,6 +68,7 @@ props:
 slots: {  }
 js:
   original: |
+    'use client';
     import { cn, sortMenu } from 'drupal-canvas';
     import { useJsonApiClient } from 'drupal-canvas/react';
     import { useState } from 'react';
@@ -322,6 +323,7 @@ js:
 
     export default UswdsNav;
   compiled: |
+    'use client';
     import { jsx, jsxs } from "react/jsx-runtime";
     import { sortMenu, cn } from "drupal-canvas";
     import { useJsonApiClient } from "drupal-canvas/react";
